@@ -105,8 +105,10 @@ class FilmController extends Controller
         $title = "Listado de pelis ordenadas por año (más recientes primero)";
         $films = FilmController::readFilms();
 
-        usort($films, function ($a, $b) {return $a['year'] < $b['year'];});
-
+        usort($films, function ($a, $b) {
+            return $b['year'] <=> $a['year'];
+        });
+        
         return view('films.list', ["films" => $films, "title" => $title]);
     }
 
