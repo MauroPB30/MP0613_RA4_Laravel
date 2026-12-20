@@ -81,4 +81,16 @@ class FilmController extends Controller
         }
         return view("films.list", ["films" => $films_filtered, "title" => $title]);
     }
+
+    /**
+     * Count films
+     */
+    public function countFilms()
+    {
+        $title = "Total de películas";
+        $films = FilmController::readFilms();
+        $totalFilms = count($films);
+
+        return view('films.counter', ["totalFilms" => $totalFilms, "title" => $title]);
+    }
 }
